@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "safari-venture-site",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"]
+}

@@ -51,7 +51,7 @@ function Contact() {
                 <div className="relative">
                   <h3 className="font-display font-bold text-2xl mb-5 text-gold">Talk to a human</h3>
                   <ul className="space-y-4 text-sm">
-                    <li className="flex items-center gap-3"><Mail className="w-4 h-4 text-gold shrink-0" /> hello@bamirsafaris.com</li>
+                    <li className="flex items-center gap-3"><Mail className="w-4 h-4 text-gold shrink-0" /> info@bamirsafari.com</li>
                     <li className="flex items-center gap-3"><Phone className="w-4 h-4 text-gold shrink-0" /> +254 725 957 050</li>
                     <li className="flex items-center gap-3"><MapPin className="w-4 h-4 text-gold shrink-0" /> Nairobi, Kenya</li>
                     <li className="flex items-center gap-3"><Clock className="w-4 h-4 text-gold shrink-0" /> Mon–Sat · 8am – 8pm EAT</li>

@@ -1,30 +1,22 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { HeroSlider } from "@/components/HeroSlider";
+import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 import { useQuoteModal } from "@/components/QuoteModal";
 import { Users, Compass, Headphones, DollarSign, Star, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+
+import { HeroVideo } from "@/components/HeroVideo";
+import { DestinationsGrid } from "@/components/DestinationsGrid";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "BAMIR Safaris — Explore Africa Beyond Expectations" },
       { name: "description", content: "Kenyan-owned luxury safari company. Maasai Mara, Amboseli, Tsavo & Diani Beach. Custom quotes within 24 hours." },
-      { property: "og:title", content: "BAMIR Safaris" },
-      { property: "og:description", content: "Explore Africa Beyond Expectations — authentic luxury safaris in Kenya." },
-      { property: "og:image", content: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1200&q=80" },
     ],
   }),
   component: Home,
 });
 
-const PACKAGES = [
-  { name: "Maasai Mara Classic", img: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80", location: "Maasai Mara · 5 days", price: "From $1,890" },
-  { name: "Amboseli Elephant Expedition", img: "https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=1400&q=80", location: "Amboseli · 4 days", price: "From $1,540" },
-  { name: "Tsavo Red Earth Safari", img: "https://images.unsplash.com/photo-1589182337358-2cb63099350c?auto=format&fit=crop&w=1400&q=80", location: "Tsavo East & West · 6 days", price: "From $1,720" },
-];
-
-// ✅ Updated "Why Choose" – first 4 points from your new content
 const WHY_CHOOSE = [
   { icon: Users, t: "Personalized Travel Experiences", d: "We design customized itineraries that match your interests, budget, and travel style." },
   { icon: Compass, t: "Local Expertise", d: "In-depth knowledge of Kenya and East Africa for authentic, off-the-beaten-path experiences." },
@@ -40,147 +32,103 @@ const REVIEWS = [
 
 function Home() {
   const { open } = useQuoteModal();
+  
   return (
-    <>
-      <HeroSlider>
-        <div className="text-xs uppercase tracking-[0.4em] font-medium text-gold mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          Kenyan-owned · Est. Nairobi
-        </div>
-        <h1 className="font-display text-white text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.95] mb-4 animate-in fade-in slide-in-from-bottom-6 duration-1000">
-          BAMIR <span className="italic text-gold">Safaris</span>
-        </h1>
-        {/* ✅ NEW MOTTO ADDED */}
-        <p className="font-display text-gold text-2xl md:text-4xl italic mb-4 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100">
-          Explore. Experience. Remember.
-        </p>
-        <p className="text-lg md:text-2xl text-white/90 max-w-2xl mx-auto mb-10 font-light animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-          Explore Africa Beyond Expectations.
-        </p>
-        <div className="flex flex-wrap gap-4 justify-center animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-300">
-          <Link to="/tours" className="px-8 py-4 rounded-full bg-gold text-night font-semibold shadow-2xl shadow-amber-500/30 hover:scale-105 transition-transform">
-            Explore Tours
-          </Link>
-          <button onClick={() => open()} className="px-8 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-white font-semibold hover:bg-white hover:text-night transition-all">
-            Get a Quote
-          </button>
-        </div>
-      </HeroSlider>
+    <div className="bg-[#F8F5EF] min-h-screen">
+      {/* 1. HERO VIDEO */}
+      <HeroVideo />
 
-      {/* Featured packages */}
-      <section className="py-28 px-6 bg-white relative overflow-hidden">
-        <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gold/5 blur-3xl animate-float-slow" aria-hidden />
-        <div className="max-w-7xl mx-auto relative">
+      {/* 2. POPULAR DESTINATIONS GRID */}
+      <DestinationsGrid />
+
+      {/* 3. WHY CHOOSE US (Modern Editorial Layout) */}
+      <section className="relative py-32 px-6 overflow-hidden">
+        {/* Background Image with Dark Overlay */}
+        <img 
+          src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=2400&q=80" 
+          alt="Safari vehicle on the savannah" 
+          className="absolute inset-0 w-full h-full object-cover" 
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-[#0a1b1b]/95 via-[#142B2B]/90 to-[#142B2B]/80" />
+        
+        <div className="relative max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+          
+          {/* Left Side: Editorial Text */}
           <Reveal>
-            <div className="flex items-end justify-between mb-16 flex-wrap gap-4">
-              <div>
-                <div className="text-xs uppercase tracking-[0.3em] font-semibold text-gold mb-3">Signature Journeys</div>
-                <h2 className="text-5xl md:text-6xl font-display font-bold max-w-2xl leading-tight">
-                  Featured <span className="italic">Packages</span>
-                </h2>
+            <div className="text-white">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="h-px w-12 bg-[#C6A15B]" />
+                <div className="text-xs uppercase tracking-[0.3em] font-semibold text-[#C6A15B]">
+                  Why Choose BAMIR
+                </div>
               </div>
-              <Link to="/tours" className="font-semibold flex items-center gap-2 hover:text-gold transition-colors">
-                View all tours <ArrowRight className="w-4 h-4" />
-              </Link>
+              <h2 className="text-5xl md:text-7xl font-display font-bold leading-[1.1] mb-8">
+                Travel with <br />
+                <span className="italic text-[#C6A15B]">absolute confidence.</span>
+              </h2>
+              <p className="text-white/60 text-lg md:text-xl leading-relaxed max-w-lg mb-8">
+                We don't just plan trips — we craft transformative journeys. From the moment you inquire to the final sunset, our team is dedicated to creating unforgettable experiences, lasting memories, and lifelong connections to Africa.
+              </p>
+              <div className="flex items-center gap-4">
+                <div className="flex -space-x-4">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className="w-10 h-10 rounded-full border-2 border-[#142B2B] bg-[#C6A15B]/20 flex items-center justify-center text-xs text-[#C6A15B] font-bold">
+                      <Star className="w-4 h-4 fill-[#C6A15B]" />
+                    </div>
+                  ))}
+                </div>
+                <div className="text-sm text-white/70">
+                  <span className="text-white font-bold">4.9/5</span> from 500+ travelers
+                </div>
+              </div>
             </div>
           </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {PACKAGES.map((p, idx) => (
-              <Reveal key={p.name} delay={idx * 120}>
-                <article className="group relative h-120 rounded-3xl overflow-hidden soft-shadow hover:lux-shadow transition-all duration-500 hover:-translate-y-2">
-                  <img src={p.img} alt={p.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
-                  <div className="absolute top-5 right-5 px-3 py-1.5 rounded-full bg-gold text-night text-xs font-semibold shadow-lg">
-                    {p.price}
+          {/* Right Side: Glassmorphism Cards */}
+          <div className="grid sm:grid-cols-2 gap-5">
+            {WHY_CHOOSE.map(({ icon: Icon, t, d }, idx) => (
+              <Reveal key={t} delay={idx * 100}>
+                <div className="group relative rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 p-7 hover:bg-white/10 hover:border-[#C6A15B]/50 transition-all duration-500 hover:-translate-y-2">
+                  {/* Glowing Icon */}
+                  <div className="w-14 h-14 rounded-2xl bg-[#C6A15B]/10 text-[#C6A15B] grid place-items-center mb-6 group-hover:bg-[#C6A15B] group-hover:text-[#142B2B] transition-all duration-500 shadow-lg shadow-transparent group-hover:shadow-[#C6A15B]/20">
+                    <Icon className="w-6 h-6" />
                   </div>
-                  <div className="absolute inset-x-5 bottom-5 rounded-2xl glass-dark p-5 text-white">
-                    <div className="text-[10px] uppercase tracking-[0.25em] text-gold mb-1.5">{p.location}</div>
-                    <h3 className="font-display text-2xl font-bold mb-3">{p.name}</h3>
-                    <button onClick={() => open(p.name.split(" ")[0])} className="text-sm font-semibold inline-flex items-center gap-1.5 text-gold hover:text-white transition-colors">
-                      View Package <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </article>
+                  <h3 className="font-display font-bold text-xl mb-3 text-white group-hover:text-[#C6A15B] transition-colors">
+                    {t}
+                  </h3>
+                  <p className="text-sm text-white/60 leading-relaxed">
+                    {d}
+                  </p>
+                </div>
               </Reveal>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* ✅ UPDATED "Why Choose Us" – split screen with new content */}
-      <section className="bg-cream py-28 px-6 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
-          <Reveal>
-            <div className="relative">
-              <div className="absolute -top-6 -left-6 w-32 h-32 rounded-full bg-gold/20 blur-2xl" aria-hidden />
-              <img
-                src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80"
-                alt="Safari vehicle on the savannah"
-                className="relative rounded-3xl w-full h-130 object-cover lux-shadow"
-              />
-              <div className="absolute -bottom-6 -right-6 rounded-2xl bg-white p-5 soft-shadow flex items-center gap-3 max-w-55">
-                <div className="w-12 h-12 rounded-full bg-gold/15 grid place-items-center">
-                  <Star className="w-6 h-6 text-gold fill-gold" />
-                </div>
-                <div>
-                  <div className="font-display text-xl font-bold leading-none">4.9/5</div>
-                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider mt-1">Traveler rating</div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={150}>
-            <div>
-              <div className="text-xs uppercase tracking-[0.3em] font-semibold text-gold mb-3">Why Choose BAMIR</div>
-              <h2 className="text-5xl md:text-6xl font-display font-bold leading-tight mb-6">
-                Travel with <span className="italic">confidence.</span>
-              </h2>
-              <p className="text-muted-foreground text-lg mb-10 max-w-lg">
-                We don't just plan trips — we create unforgettable experiences, lasting memories, and lifelong connections to Africa.
-              </p>
-              <div className="grid sm:grid-cols-2 gap-5">
-                {WHY_CHOOSE.map(({ icon: Icon, t, d }) => (
-                  <div key={t} className="rounded-2xl bg-white p-5 soft-shadow hover:lux-shadow hover:-translate-y-1 transition-all">
-                    <div className="w-11 h-11 rounded-xl bg-gold/15 text-gold grid place-items-center mb-4">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-display font-bold text-lg mb-1">{t}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
+      {/* 4. TESTIMONIALS */}
       <Testimonials />
 
-      {/* CTA */}
-      <section className="relative py-28 px-6 overflow-hidden">
-        <img
-          src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=2400&q=80"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40" />
-        <div className="relative max-w-5xl mx-auto text-center text-white">
+      {/* 5. SMALLER FINAL CTA */}
+      <section className="relative py-16 px-6 overflow-hidden bg-[#142B2B]">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=2400&q=80')] bg-cover bg-center opacity-20" />
+        <div className="relative max-w-3xl mx-auto text-center text-white">
           <Reveal>
-            <div className="text-xs uppercase tracking-[0.4em] text-gold mb-4">Your story starts here</div>
-            <h2 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight">
-              Ready for your next <span className="italic text-gold">adventure?</span>
+            <div className="text-xs uppercase tracking-[0.4em] text-[#C6A15B] mb-4">Your story starts here</div>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 leading-tight">
+              Ready for your next <span className="italic text-[#C6A15B]">adventure?</span>
             </h2>
-            <p className="text-white/80 mb-10 text-lg max-w-2xl mx-auto">
+            <p className="text-white/80 mb-7 text-base max-w-xl mx-auto">
               Let's craft a safari that matches your dreams. No pressure, no spam — just a beautifully tailored plan.
             </p>
-            <button onClick={() => open()} className="px-9 py-4 rounded-full bg-gold text-night font-semibold text-lg shadow-2xl shadow-amber-500/30 hover:scale-105 transition-transform">
-              Plan My Safari →
+            <button onClick={() => open()} className="px-7 py-3 rounded-full bg-[#C6A15B] text-[#142B2B] font-bold text-base hover:scale-105 transition-transform inline-flex items-center justify-center gap-2 shadow-xl shadow-[#C6A15B]/20">
+              Plan My Safari <ArrowRight className="w-4 h-4" />
             </button>
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -188,26 +136,26 @@ function Testimonials() {
   const [i, setI] = useState(0);
   useEffect(() => { const t = setInterval(() => setI((p) => (p + 1) % REVIEWS.length), 6000); return () => clearInterval(t); }, []);
   return (
-    <section className="py-28 px-6 bg-white">
+    <section className="py-28 px-6 bg-[#F8F5EF]">
       <div className="max-w-4xl mx-auto text-center">
         <Reveal>
-          <div className="text-xs uppercase tracking-[0.3em] font-semibold text-gold mb-3">Travelers say</div>
-          <h2 className="text-5xl md:text-6xl font-display font-bold mb-14">
-            Real stories. Real <span className="italic">journeys.</span>
+          <div className="text-xs uppercase tracking-[0.3em] font-semibold text-[#C6A15B] mb-3">Travelers say</div>
+          <h2 className="text-5xl md:text-6xl font-display font-bold mb-14 text-[#142B2B]">
+            Real stories. Real <span className="italic text-[#C6A15B]">journeys.</span>
           </h2>
         </Reveal>
         <Reveal>
-          <div className="rounded-3xl bg-cream p-10 md:p-14 lux-shadow relative min-h-70 flex flex-col justify-center">
+          <div className="rounded-3xl bg-white p-10 md:p-14 shadow-xl relative min-h-70 flex flex-col justify-center border border-[#142B2B]/5">
             <div className="flex justify-center gap-1 mb-5">
-              {Array.from({ length: REVIEWS[i].stars }).map((_, k) => <Star key={k} className="w-5 h-5 fill-gold text-gold" />)}
+              {Array.from({ length: REVIEWS[i].stars }).map((_, k) => <Star key={k} className="w-5 h-5 fill-[#C6A15B] text-[#C6A15B]" />)}
             </div>
-            <p className="text-2xl md:text-3xl font-display italic mb-7 leading-relaxed">"{REVIEWS[i].quote}"</p>
-            <div className="font-semibold">{REVIEWS[i].name} <span className="text-muted-foreground font-normal">— {REVIEWS[i].country}</span></div>
+            <p className="text-2xl md:text-3xl font-display italic mb-7 leading-relaxed text-[#142B2B]">"{REVIEWS[i].quote}"</p>
+            <div className="font-semibold text-[#142B2B]">{REVIEWS[i].name} <span className="text-[#142B2B]/50 font-normal">— {REVIEWS[i].country}</span></div>
           </div>
           <div className="flex justify-center gap-2 mt-7">
             {REVIEWS.map((_, idx) => (
               <button key={idx} onClick={() => setI(idx)} aria-label={`Review ${idx + 1}`}
-                className={`h-2 rounded-full transition-all ${idx === i ? "bg-gold w-10" : "bg-muted w-2"}`} />
+                className={`h-2 rounded-full transition-all ${idx === i ? "bg-[#C6A15B] w-10" : "bg-[#142B2B]/20 w-2"}`} />
             ))}
           </div>
         </Reveal>

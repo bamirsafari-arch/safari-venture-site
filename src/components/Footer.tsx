@@ -44,7 +44,7 @@ export function Footer() {
           <div>
             <h4 className="font-semibold uppercase text-xs tracking-[0.25em] text-gold mb-4">Contact</h4>
             <ul className="space-y-2.5 text-sm">
-              <li className="flex items-center gap-2"><Mail className="w-4 h-4 text-gold" /> hello@bamirsafaris.com</li>
+              <li className="flex items-center gap-2"><Mail className="w-4 h-4 text-gold" /> info@bamirsafari.com</li>
               <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-gold" /> 254 725 957 050</li>
               <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-gold" /> Nairobi, Kenya</li>
             </ul>
