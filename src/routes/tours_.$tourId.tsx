@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TOURS_DATA } from "@/data/tours";
+import { ALL_DATA } from "@/data/tours"; // <-- Changed from TOURS_DATA to ALL_DATA
 import { Reveal } from "@/components/Reveal";
 import { MapPin, Clock, Check, X, ArrowLeft, ArrowRight, Compass, ChevronDown } from "lucide-react";
 import { useQuoteModal } from "@/components/QuoteModal";
 import { useState } from "react";
 
+// ✅ CRITICAL FIX: The path must match the file name (with the underscore)
 export const Route = createFileRoute("/tours_/$tourId")({
   component: TourDetail,
 });
@@ -14,8 +15,8 @@ function TourDetail() {
   const { open } = useQuoteModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   
-  // Find the tour based on the URL ID
-  const tour = TOURS_DATA.find((t) => t.id === tourId);
+  // ✅ CRITICAL FIX: Search ALL_DATA (both destinations and accommodations)
+  const tour = ALL_DATA.find((t) => t.id === tourId);
 
   // Safe fallback if tour is not found
   if (!tour) {
@@ -94,23 +95,25 @@ function TourDetail() {
               </p>
             </Reveal>
 
-            {/* Itinerary */}
-            <Reveal>
-              <h2 className="text-3xl font-display font-bold mb-8 text-[#142B2B]">Day-by-Day Itinerary</h2>
-              <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-[#C6A15B]/30 before:to-transparent">
-                {tour.itinerary?.map((day, idx) => (
-                  <div key={idx} className="relative flex items-start gap-6">
-                    <div className="w-10 h-10 shrink-0 rounded-full bg-[#142B2B] text-[#C6A15B] font-display font-bold grid place-items-center z-10 shadow-lg">
-                      {idx + 1}
+            {/* Itinerary (Only renders if it exists) */}
+            {tour.itinerary && tour.itinerary.length > 0 && (
+              <Reveal>
+                <h2 className="text-3xl font-display font-bold mb-8 text-[#142B2B]">Day-by-Day Itinerary</h2>
+                <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-[#C6A15B]/30 before:to-transparent">
+                  {tour.itinerary.map((day, idx) => (
+                    <div key={idx} className="relative flex items-start gap-6">
+                      <div className="w-10 h-10 shrink-0 rounded-full bg-[#142B2B] text-[#C6A15B] font-display font-bold grid place-items-center z-10 shadow-lg">
+                        {idx + 1}
+                      </div>
+                      <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#142B2B]/5 w-full">
+                        <h3 className="text-xl font-bold font-display mb-2 text-[#142B2B]">{day.title}</h3>
+                        <p className="text-[#142B2B]/70 leading-relaxed">{day.desc}</p>
+                      </div>
                     </div>
-                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#142B2B]/5 w-full">
-                      <h3 className="text-xl font-bold font-display mb-2 text-[#142B2B]">{day.title}</h3>
-                      <p className="text-[#142B2B]/70 leading-relaxed">{day.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
+                  ))}
+                </div>
+              </Reveal>
+            )}
 
             {/* Included / Excluded */}
             <Reveal>

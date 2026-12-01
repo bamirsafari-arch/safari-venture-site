@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 import { ArrowRight } from "lucide-react";
 
 // Import the images from your assets folder
-import maasaiMara from "@/assets/maasai mara .jpeg";
+import maasaiMara from "@/assets/b25.jpeg";
 import amboseli from "@/assets/amboseli .jpeg";
 import diani from "@/assets/diani 2.jpeg";
 import lakeNakuru from "@/assets/lake nakuru lodge .jpeg";

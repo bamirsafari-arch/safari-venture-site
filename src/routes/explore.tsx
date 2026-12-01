@@ -7,8 +7,8 @@ import { X, ArrowRight } from "lucide-react";
 // ─────────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ─────────────────────────────────────────────────────────────────────
-import bamir10 from "@/assets/bamir 10.jpeg"; // NEW HERO IMAGE
-import maasaiMara from "@/assets/maasai mara .jpeg";
+import bamir10 from "@/assets/bamir 10.jpeg";
+import maasaiMara from "@/assets/b25.jpeg";
 import amboseli from "@/assets/amboseli .jpeg";
 import diani from "@/assets/diani 2.jpeg";
 import treeTops from "@/assets/treetop lodge .jpeg";
@@ -71,6 +71,35 @@ import bamir2 from "@/assets/bamir 2.jpeg";
 import bamir3 from "@/assets/bamir 3.jpeg";
 import bamir4 from "@/assets/bamir 4.jpeg";
 
+// ─────────────────────────────────────────────────────────────────────
+// 2. NEW BAMIR COLLECTION IMPORTS (b1 - b24)
+// (b25 is already imported at the top as `maasaiMara`)
+// ─────────────────────────────────────────────────────────────────────
+import b1 from "@/assets/b1.jpeg";
+import b2 from "@/assets/b2.jpeg";
+import b3 from "@/assets/b3.jpeg";
+import b4 from "@/assets/b4.jpeg";
+import b5 from "@/assets/b5.jpeg";
+import b6 from "@/assets/b6.jpeg";
+import b7 from "@/assets/b7.jpeg";
+import b8 from "@/assets/b8.jpeg";
+import b9 from "@/assets/b9.jpeg";
+import b10 from "@/assets/b10.jpeg";
+import b11 from "@/assets/b11.jpeg";
+import b12 from "@/assets/b12.jpeg";
+import b13 from "@/assets/b13.jpeg";
+import b14 from "@/assets/b14.jpeg";
+import b15 from "@/assets/b15.jpeg";
+import b16 from "@/assets/b16.jpeg";
+import b17 from "@/assets/b17.jpeg";
+import b18 from "@/assets/b18.jpeg";
+import b19 from "@/assets/b19.jpeg";
+import b20 from "@/assets/b20.jpeg";
+import b21 from "@/assets/b21.jpeg";
+import b22 from "@/assets/b22.jpeg";
+import b23 from "@/assets/b23.jpeg";
+import b24 from "@/assets/b24.jpeg";
+
 export const Route = createFileRoute("/explore")({
   head: () => ({
     meta: [
@@ -84,13 +113,40 @@ export const Route = createFileRoute("/explore")({
   component: Explore,
 });
 
-type Cat = "All" | "Wildlife" | "Landscapes" | "Beach" | "Clients";
+type Cat = "All" | "BAMIR Collection" | "Wildlife" | "Landscapes" | "Beach" | "Clients";
 
 // ─────────────────────────────────────────────────────────────────────
-// 2. GALLERY DATA
+// 3. GALLERY DATA
 // ─────────────────────────────────────────────────────────────────────
 const GALLERY: { url: string; cat: Exclude<Cat, "All">; caption: string }[] = [
-  { url: maasaiMara, cat: "Landscapes", caption: "Acacia trees in the Maasai Mara" },
+  // ── NEW: BAMIR COLLECTION (25 Images) ──
+  { url: b1, cat: "BAMIR Collection", caption: "Golden Hour Elegance" },
+  { url: b2, cat: "BAMIR Collection", caption: "Silent Giants of the Savannah" },
+  { url: b3, cat: "BAMIR Collection", caption: "The King's Gaze" },
+  { url: b4, cat: "BAMIR Collection", caption: "Majesty in Motion" },
+  { url: b5, cat: "BAMIR Collection", caption: "Sunset Over the Mara" },
+  { url: b6, cat: "BAMIR Collection", caption: "Untamed Beauty" },
+  { url: b7, cat: "BAMIR Collection", caption: "Rhythms of the Wild" },
+  { url: b8, cat: "BAMIR Collection", caption: "Golden Dust and Shadows" },
+  { url: b9, cat: "BAMIR Collection", caption: "The African Symphony" },
+  { url: b10, cat: "BAMIR Collection", caption: "Whispers of the Bush" },
+  { url: b11, cat: "BAMIR Collection", caption: "Silent Strength" },
+  { url: b12, cat: "BAMIR Collection", caption: "Portrait of the Wild" },
+  { url: b13, cat: "BAMIR Collection", caption: "Guardians of the Savannah" },
+  { url: b14, cat: "BAMIR Collection", caption: "Echoes of the Wild" },
+  { url: b15, cat: "BAMIR Collection", caption: "The Great Migration" },
+  { url: b16, cat: "BAMIR Collection", caption: "Timeless Africa" },
+  { url: b17, cat: "BAMIR Collection", caption: "Pride and Glory" },
+  { url: b18, cat: "BAMIR Collection", caption: "The Wild Heart" },
+  { url: b19, cat: "BAMIR Collection", caption: "Whispering Winds" },
+  { url: b20, cat: "BAMIR Collection", caption: "Nature's Canvas" },
+  { url: b21, cat: "BAMIR Collection", caption: "The Last Light" },
+  { url: b22, cat: "BAMIR Collection", caption: "Savage Grace" },
+  { url: b23, cat: "BAMIR Collection", caption: "A Spirit Unbound" },
+  { url: b24, cat: "BAMIR Collection", caption: "The Final Roar" },
+  { url: maasaiMara, cat: "BAMIR Collection", caption: "Eternal Wilderness" },
+
+  // ── ORIGINAL IMAGES ──
   { url: amboseli, cat: "Landscapes", caption: "Mount Kilimanjaro backdrop, Amboseli" },
   { url: diani, cat: "Beach", caption: "Palm trees and turquoise waters, Diani" },
   { url: treeTops, cat: "Wildlife", caption: "Elephants at the Aberdare waterhole" },
@@ -148,14 +204,14 @@ const GALLERY: { url: string; cat: Exclude<Cat, "All">; caption: string }[] = [
   { url: villaRosa, cat: "Clients", caption: "City luxury at Villa Rosa Kempinski" },
   { url: chaleIsland, cat: "Beach", caption: "Private island at Chale" },
   { url: chaleIsland2, cat: "Beach", caption: "Exclusive beaches at Chale" },
-  { url: bamir1, cat: "Clients", caption: "BAMIR Signature Safari 1" },
-  { url: bamir2, cat: "Clients", caption: "BAMIR Signature Safari 2" },
-  { url: bamir3, cat: "Clients", caption: "BAMIR Signature Safari 3" },
-  { url: bamir4, cat: "Clients", caption: "BAMIR Signature Safari 4" },
+  { url: bamir1, cat: "Clients", caption: "BAMIR Signature Safari " },
+  { url: bamir2, cat: "Clients", caption: "BAMIR Signature Safari " },
+  { url: bamir3, cat: "Clients", caption: "BAMIR Signature Safari " },
+  { url: bamir4, cat: "Clients", caption: "BAMIR Signature Safari " },
 ];
 
 // ─────────────────────────────────────────────────────────────────────
-// 3. BLOG DATA
+// 4. BLOG DATA
 // ─────────────────────────────────────────────────────────────────────
 const POSTS = [
   { title: "Best Time to Visit Maasai Mara", img: maasaiMara, excerpt: "July through October delivers the Great Migration — but here's why September is the sweet spot most travelers miss." },
@@ -171,7 +227,7 @@ function Explore() {
 
   return (
     <>
-      {/* HERO SECTION - Reduced to 60vh */}
+      {/* HERO SECTION */}
       <section className="relative h-[60vh] min-h-[400px] overflow-hidden">
         <img
           src={bamir10}
@@ -194,7 +250,7 @@ function Explore() {
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="flex flex-wrap gap-2 mb-10 justify-center">
-              {(["All", "Wildlife", "Landscapes", "Beach", "Clients"] as Cat[]).map((c) => (
+              {(["All", "BAMIR Collection", "Wildlife", "Landscapes", "Beach", "Clients"] as Cat[]).map((c) => (
                 <button
                   key={c}
                   onClick={() => setCat(c)}
@@ -256,7 +312,7 @@ function Explore() {
         </div>
       </section>
 
-      {/* CTA SECTION - Reduced padding and text size */}
+      {/* CTA SECTION */}
       <section className="relative py-16 px-6 overflow-hidden">
         <img 
           src={elewana} 

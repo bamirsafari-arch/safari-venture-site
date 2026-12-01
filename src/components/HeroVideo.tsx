@@ -1,6 +1,9 @@
 import { useQuoteModal } from "./QuoteModal";
 import { Link } from "@tanstack/react-router";
 
+// Import the video directly so Vite bundles it correctly
+import video1 from "@/assets/video1.mp4";
+
 export function HeroVideo() {
   const { open } = useQuoteModal();
 
@@ -12,9 +15,11 @@ export function HeroVideo() {
         muted 
         playsInline 
         className="absolute inset-0 w-full h-full object-cover"
+        // Add a fallback poster image just in case the video takes a second to load
         poster="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2400&q=80"
       >
-        <source src="/src/assets/video5.mp4" type="video/mp4" />
+        {/* Use the imported variable here */}
+        <source src={video1} type="video/mp4" />
       </video>
 
       <div className="absolute inset-0 bg-linear-to-t from-[#142B2B]/95 via-[#142B2B]/40 to-black/30" />
