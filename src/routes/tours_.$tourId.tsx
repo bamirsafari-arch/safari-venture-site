@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ALL_DATA } from "@/data/tours"; // <-- Changed from TOURS_DATA to ALL_DATA
 import { Reveal } from "@/components/Reveal";
-import { MapPin, Clock, Check, X, ArrowLeft, ArrowRight, Compass, ChevronDown } from "lucide-react";
+import { MapPin, Clock, Check, X, ArrowLeft, ArrowRight, Compass, ChevronDown, Sparkles, Info } from "lucide-react";
 import { useQuoteModal } from "@/components/QuoteModal";
 import { useState } from "react";
 
@@ -31,6 +31,8 @@ function TourDetail() {
     );
   }
 
+  const isDestination = tour.type === "Destination";
+
   return (
     <div className="bg-[#F8F5EF] min-h-screen">
       {/* 1. HERO */}
@@ -54,6 +56,12 @@ function TourDetail() {
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-[1.1] mb-6">
               {tour.title}
             </h1>
+            {/* Show tagline if it's an accommodation */}
+            {tour.tagline && (
+              <p className="text-xl md:text-2xl text-white/90 italic font-serif border-l-2 border-[#C6A15B] pl-4">
+                "{tour.tagline}"
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -75,7 +83,9 @@ function TourDetail() {
           </div>
           <div>
             <div className="text-white/50 text-xs uppercase tracking-wider mb-1">Starting Price</div>
-            <div className="font-bold text-[#C6A15B]">{tour.price} pp</div>
+            <div className="font-bold text-[#C6A15B]">
+              {isDestination ? `${tour.price} pp` : "Rates on request"}
+            </div>
           </div>
         </div>
       </div>
@@ -87,16 +97,77 @@ function TourDetail() {
           {/* LEFT COLUMN */}
           <div className="lg:col-span-2 space-y-16">
             
-            {/* The Experience */}
+            {/* The Experience / Overview */}
             <Reveal>
-              <h2 className="text-3xl font-display font-bold mb-6 text-[#142B2B]">The Experience</h2>
+              <h2 className="text-3xl font-display font-bold mb-6 text-[#142B2B]">
+                {isDestination ? "The Experience" : "About the Lodge"}
+              </h2>
               <p className="text-lg text-[#C6A15B] font-medium italic mb-6 leading-relaxed">
                 "{tour.overview}"
               </p>
             </Reveal>
 
-            {/* Itinerary (Only renders if it exists) */}
-            {tour.itinerary && tour.itinerary.length > 0 && (
+            {/* ACCOMMODATION SPECIFIC: Highlights, Amenities, Getting There */}
+            {!isDestination && (
+              <Reveal>
+                <div className="space-y-12">
+                  {/* Highlights */}
+                  {tour.highlights && tour.highlights.length > 0 && (
+                    <div>
+                      <h3 className="text-2xl font-display font-bold mb-6 text-[#142B2B] flex items-center gap-2">
+                        <Sparkles className="w-6 h-6 text-[#C6A15B]" /> Lodge Highlights
+                      </h3>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        {tour.highlights.map((h, i) => (
+                          <div key={i} className="bg-white p-6 rounded-2xl border border-[#142B2B]/5 shadow-sm">
+                            <div className="text-3xl mb-3">{h.icon}</div>
+                            <h4 className="font-bold text-[#142B2B] mb-1">{h.title}</h4>
+                            <p className="text-sm text-[#142B2B]/70 leading-relaxed">{h.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Amenities */}
+                  {tour.amenities && tour.amenities.length > 0 && (
+                    <div>
+                      <h3 className="text-2xl font-display font-bold mb-4 text-[#142B2B]">Amenities</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {tour.amenities.map((amenity, i) => (
+                          <span key={i} className="bg-white border border-[#142B2B]/10 px-4 py-2 rounded-full text-sm font-medium text-[#142B2B]/80 shadow-sm">
+                            {amenity}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Getting There & Good to Know */}
+                  <div className="grid md:grid-cols-2 gap-6 bg-white p-8 rounded-3xl border border-[#142B2B]/10 shadow-sm">
+                    {tour.gettingThere && (
+                      <div>
+                        <h4 className="font-bold text-lg text-[#142B2B] mb-3 flex items-center gap-2">
+                          <MapPin className="w-5 h-5 text-[#C6A15B]" /> Getting There
+                        </h4>
+                        <p className="text-sm text-[#142B2B]/70 leading-relaxed">{tour.gettingThere}</p>
+                      </div>
+                    )}
+                    {tour.goodToKnow && (
+                      <div>
+                        <h4 className="font-bold text-lg text-[#142B2B] mb-3 flex items-center gap-2">
+                          <Info className="w-5 h-5 text-[#C6A15B]" /> Good to Know
+                        </h4>
+                        <p className="text-sm text-[#142B2B]/70 leading-relaxed">{tour.goodToKnow}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            )}
+
+            {/* Itinerary (Only renders for Destinations) */}
+            {isDestination && tour.itinerary && tour.itinerary.length > 0 && (
               <Reveal>
                 <h2 className="text-3xl font-display font-bold mb-8 text-[#142B2B]">Day-by-Day Itinerary</h2>
                 <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-[#C6A15B]/30 before:to-transparent">
@@ -115,32 +186,34 @@ function TourDetail() {
               </Reveal>
             )}
 
-            {/* Included / Excluded */}
-            <Reveal>
-              <h2 className="text-3xl font-display font-bold mb-8 text-[#142B2B]">Inclusions & Exclusions</h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white p-6 rounded-2xl shadow-sm border border-green-100">
-                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2 text-[#142B2B]"><Check className="w-5 h-5 text-green-600" /> What's Included</h3>
-                  <ul className="space-y-3">
-                    {tour.included?.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-[#142B2B]/70">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-600 mt-1.5 shrink-0" /> {item}
-                      </li>
-                    ))}
-                  </ul>
+            {/* Included / Excluded (Only renders for Destinations) */}
+            {isDestination && (
+              <Reveal>
+                <h2 className="text-3xl font-display font-bold mb-8 text-[#142B2B]">Inclusions & Exclusions</h2>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-green-100">
+                    <h3 className="font-bold text-lg mb-4 flex items-center gap-2 text-[#142B2B]"><Check className="w-5 h-5 text-green-600" /> What's Included</h3>
+                    <ul className="space-y-3">
+                      {tour.included?.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-[#142B2B]/70">
+                          <span className="w-1.5 h-1.5 rounded-full bg-green-600 mt-1.5 shrink-0" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100">
+                    <h3 className="font-bold text-lg mb-4 flex items-center gap-2 text-[#142B2B]"><X className="w-5 h-5 text-red-500" /> What's Not Included</h3>
+                    <ul className="space-y-3">
+                      {tour.excluded?.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-[#142B2B]/70">
+                          <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100">
-                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2 text-[#142B2B]"><X className="w-5 h-5 text-red-500" /> What's Not Included</h3>
-                  <ul className="space-y-3">
-                    {tour.excluded?.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-[#142B2B]/70">
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            )}
 
             {/* FAQs */}
             {tour.faqs && tour.faqs.length > 0 && (
@@ -187,7 +260,13 @@ function TourDetail() {
                 </div>
                 <div className="flex justify-between pt-2">
                   <span className="text-[#142B2B]/60">Starting from</span>
-                  <span className="font-bold text-[#C6A15B] text-xl">{tour.price} <span className="text-xs font-normal text-[#142B2B]/50">/ person</span></span>
+                  <span className="font-bold text-[#C6A15B] text-xl">
+                    {isDestination ? (
+                      <>{tour.price} <span className="text-xs font-normal text-[#142B2B]/50">/ person</span></>
+                    ) : (
+                      <span className="text-base">Rates on request</span>
+                    )}
+                  </span>
                 </div>
               </div>
 
