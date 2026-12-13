@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 
 import { HeroVideo } from "@/components/HeroVideo";
 import { DestinationsGrid } from "@/components/DestinationsGrid";
+import { InsiderGuide } from "@/components/InsiderGuide"; // ✅ Added Import
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -107,10 +108,13 @@ function Home() {
         </div>
       </section>
 
-      {/* 4. TESTIMONIALS */}
+      {/* 4. INSIDER GUIDE (Fly/Road Toggle, Horizontal Scroll, Timeline) */}
+      <InsiderGuide />
+
+      {/* 5. TESTIMONIALS */}
       <Testimonials />
 
-      {/* 5. SMALLER FINAL CTA */}
+      {/* 6. SMALLER FINAL CTA */}
       <section className="relative py-16 px-6 overflow-hidden bg-[#142B2B]">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=2400&q=80')] bg-cover bg-center opacity-20" />
         <div className="relative max-w-3xl mx-auto text-center text-white">

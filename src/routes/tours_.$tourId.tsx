@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ALL_DATA } from "@/data/tours"; // <-- Changed from TOURS_DATA to ALL_DATA
+import { ALL_DATA } from "@/data/tours";
 import { Reveal } from "@/components/Reveal";
-import { MapPin, Clock, Check, X, ArrowLeft, ArrowRight, Compass, ChevronDown, Sparkles, Info } from "lucide-react";
+import { Check, X, ArrowLeft, ArrowRight, Sparkles, Info, MapPin } from "lucide-react";
 import { useQuoteModal } from "@/components/QuoteModal";
 import { useState } from "react";
 
-// ✅ CRITICAL FIX: The path must match the file name (with the underscore)
 export const Route = createFileRoute("/tours_/$tourId")({
   component: TourDetail,
 });
@@ -15,10 +14,8 @@ function TourDetail() {
   const { open } = useQuoteModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   
-  // ✅ CRITICAL FIX: Search ALL_DATA (both destinations and accommodations)
   const tour = ALL_DATA.find((t) => t.id === tourId);
 
-  // Safe fallback if tour is not found
   if (!tour) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8F5EF] px-6 text-center">
@@ -35,6 +32,7 @@ function TourDetail() {
 
   return (
     <div className="bg-[#F8F5EF] min-h-screen">
+      
       {/* 1. HERO */}
       <section className="relative h-[70vh] min-h-[600px] overflow-hidden">
         <img 
@@ -66,31 +64,7 @@ function TourDetail() {
         </div>
       </section>
 
-      {/* 2. QUICK INFO BAR */}
-      <div className="bg-[#142B2B] text-white py-6 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
-          <div>
-            <div className="text-white/50 text-xs uppercase tracking-wider mb-1">Duration</div>
-            <div className="font-semibold flex items-center justify-center md:justify-start gap-2"><Clock className="w-4 h-4 text-[#C6A15B]" /> {tour.duration}</div>
-          </div>
-          <div>
-            <div className="text-white/50 text-xs uppercase tracking-wider mb-1">Destination</div>
-            <div className="font-semibold flex items-center justify-center md:justify-start gap-2"><MapPin className="w-4 h-4 text-[#C6A15B]" /> {tour.location}</div>
-          </div>
-          <div>
-            <div className="text-white/50 text-xs uppercase tracking-wider mb-1">Experience</div>
-            <div className="font-semibold flex items-center justify-center md:justify-start gap-2"><Compass className="w-4 h-4 text-[#C6A15B]" /> {tour.category}</div>
-          </div>
-          <div>
-            <div className="text-white/50 text-xs uppercase tracking-wider mb-1">Starting Price</div>
-            <div className="font-bold text-[#C6A15B]">
-              {isDestination ? `${tour.price} pp` : "Rates on request"}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. CONTENT SECTION */}
+      {/* 2. CONTENT SECTION */}
       <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12">
           
@@ -227,7 +201,7 @@ function TourDetail() {
                         className="w-full flex items-center justify-between p-5 text-left font-semibold text-[#142B2B]"
                       >
                         {f.q}
-                        <ChevronDown className={`w-5 h-5 transition-transform ${openFaq === i ? "rotate-180" : ""}`} />
+                        <span className={`text-xl transition-transform ${openFaq === i ? "rotate-180" : ""}`}>↓</span>
                       </button>
                       <div className={`px-5 pb-5 text-[#142B2B]/70 text-sm ${openFaq === i ? "block" : "hidden"}`}>
                         {f.a}
@@ -252,7 +226,7 @@ function TourDetail() {
                 </div>
                 <div className="flex justify-between border-b border-[#142B2B]/10 pb-2">
                   <span className="text-[#142B2B]/60">Location</span>
-                  <span className="font-semibold text-[#142B2B]">{tour.location}</span>
+                  <span className="font-semibold text-[#142B2B] text-right">{tour.location}</span>
                 </div>
                 <div className="flex justify-between border-b border-[#142B2B]/10 pb-2">
                   <span className="text-[#142B2B]/60">Experience</span>
@@ -260,9 +234,9 @@ function TourDetail() {
                 </div>
                 <div className="flex justify-between pt-2">
                   <span className="text-[#142B2B]/60">Starting from</span>
-                  <span className="font-bold text-[#C6A15B] text-xl">
+                  <span className="font-bold text-[#C6A15B] text-xl text-right">
                     {isDestination ? (
-                      <>{tour.price} <span className="text-xs font-normal text-[#142B2B]/50">/ person</span></>
+                      <>{tour.price} <span className="text-xs font-normal text-[#142B2B]/50 block">/ person</span></>
                     ) : (
                       <span className="text-base">Rates on request</span>
                     )}

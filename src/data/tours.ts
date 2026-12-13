@@ -127,18 +127,22 @@ export const DESTINATIONS_DATA: Tour[] = [
     category: "Luxury",
     location: "Borana Conservancy",
     duration: "3 Days / 2 Nights",
-    price: "$2,870",
+    price: "From $2,370",
     image: borana,
     isLuxury: true,
-    overview: "A black rhino — big, ancient, powerful — walks just 20 metres from you. Your guide whispers 'Don't move.' Your heart pounds. You are not in a zoo. You are in Borana, one of the last places on earth where rhinos still walk free. And you are right there with them.",
+    overview: "Close your eyes. A black rhino — big, ancient, powerful — walks just 20 metres from you. Your guide whispers \"Don't move.\" Your heart pounds. You are not in a zoo. You are in Borana, one of the last places on earth where rhinos still walk free. And you are right there with them.",
     itinerary: [
-      { day: "Day 1", title: "Nairobi to Borana — The Rhino Kingdom Welcomes You", desc: "Pick up JKIA / Nairobi Hotel. Drive through Nanyuki, Mt Kenya watching you from far. You enter Borana — green hills, clear air, elephants on the road. Lunch at Borana Lodge — the most beautiful lodge in Laikipia, swimming pool looking over the valley. Then 16:00 — game drive. Rhinos! Elephants! Lions resting under a tree like they have no worries in the world. Sundowner with a cold drink, sun melting into the hills. Dinner — candle light, delicious food, stories from your guide. You sleep to the sound of the bush." },
-      { day: "Day 2", title: "Full Day Borana — The Day Of The Rhino", desc: "06:30 — Morning drive. The light is gold. A mother rhino and her baby walk across the road. You hold your breath. Your guide tells you her name, her story. You feel connected to her — you want to protect her forever. Afternoon — more lions, leopards, elephants. Every corner has a surprise. 19:00 — Night Game Drive INCLUDED. Spotlight on. The night comes alive. Hyenas laughing, bush babies jumping, a leopard's eyes glowing. You feel like you are in a National Geographic film — but it's real, and you are inside it. Dinner & overnight Borana Lodge." },
-      { day: "Day 3", title: "Borana to Nairobi — You Leave As A Protector", desc: "06:30 — Last drive. One more rhino, one more elephant, one more photo. Drive back to Nairobi, 5 hrs. Drop by 17:00. You arrived as a tourist. You leave as a protector of rhinos." }
+      { day: "Day 1", title: "Nairobi to Borana", desc: "Pickup from JKIA or your Nairobi hotel. Drive to Borana via Nanyuki and Mt Kenya. Arrive Borana Lodge for lunch. 16:00: Afternoon game drive. Sundowner in the hills. Dinner and overnight at Borana Lodge." },
+      { day: "Day 2", title: "Full Day Borana", desc: "06:30: Morning game drive. Breakfast at lodge. Lunch at lodge. Afternoon game drive. 19:00: Night Game Drive. Dinner and overnight at Borana Lodge." },
+      { day: "Day 3", title: "Borana to Nairobi", desc: "06:30: Early morning game drive. Breakfast at lodge. Drive back to Nairobi. Drop off at JKIA or your Nairobi hotel by 17:00." }
     ],
-    included: ["2 nights full board", "Conservancy fees", "Guide", "Water", "Game drives", "Night Game Drive INCLUDED"],
-    excluded: ["eTA $30-35", "Intl flights", "Insurance", "Tips $10-15/day", "Personal items", "Premium drinks", "Lunch Day 3 en route"],
-    faqs: [{ q: "Can I walk with the rhinos?", a: "Yes, Borana offers guided rhino tracking on foot, subject to safety conditions." }]
+    included: ["2 nights accommodation at Borana Lodge", "Full board meals", "Conservancy fees", "Professional safari guide/driver", "Transport in 4x4 Land Cruiser", "Game drives as per itinerary", "Night Game Drive", "Drinking water"],
+    excluded: ["eTA Visa ($30-35)", "International flights", "Travel insurance", "Tips ($10-15 per day)", "Personal items", "Premium drinks", "Lunch Day 3 en route", "Maasai Village fee ($25 per person, paid cash at village)"],
+    faqs: [
+      { q: "Can I walk with the rhinos?", a: "Yes, Borana offers guided rhino tracking on foot, subject to safety conditions." },
+      { q: "What are the booking terms?", a: "30% deposit to confirm booking. Price valid for 7 days, subject to availability." },
+      { q: "What is the exact pricing per person?", a: "2 Pax: $2,870 Low Season / $3,320 High Season. 4 Pax: $2,520 Low Season / $2,970 High Season. 6 Pax: $2,370 Low Season / $2,820 High Season." }
+    ]
   },
   {
     id: "olpejeta-nakuru-mara",
@@ -186,28 +190,31 @@ export const DESTINATIONS_DATA: Tour[] = [
   },
   {
     id: "lewa-samburu-meru",
-    title: "Lewa / Samburu / Meru — The Northern Frontier — Where Elsa Was Born",
+    title: "Lewa / Samburu — Rhinos, Warriors & Animals You Can't See Anywhere Else",
     type: "Destination",
     category: "Luxury",
-    location: "Lewa, Samburu & Meru",
-    duration: "6 Days / 5 Nights",
-    price: "$4,500",
+    location: "Lewa & Samburu",
+    duration: "5 Days / 4 Nights",
+    price: "From $3,500",
     image: lewa,
     isLuxury: true,
-    overview: "Forget the normal safari everyone does. This is the NORTH — wild, raw, untouched. In Lewa you will see rhinos like nowhere else in Africa. In Samburu you will see animals that exist NOWHERE else on earth — Grevy's zebra, reticulated giraffe, gerenuk that stands on two legs like a human. And in Meru you will walk where Elsa the lioness was born — the real story of Born Free. This is not a safari. This is a story of lions, warriors, and conservation heroes.",
+    overview: "First you enter Lewa — rhino kingdom, UNESCO World Heritage, where rhinos were saved from extinction. Then you enter Samburu — warrior land, where animals exist that exist NOWHERE else on earth. Two parks, next to each other, totally different worlds. This is the north — dry, red, wild, beautiful, and so different from Mara and Amboseli that you will feel like you visited another country.",
     itinerary: [
-      { day: "Day 1", title: "Nairobi to Lewa — Welcome To Rhino Kingdom", desc: "Driver picks you JKIA / Nairobi, name board, cold water. Drive Nairobi to Lewa, 4-5 hrs via Nanyuki. Mt Kenya watches you the whole way. You enter Lewa Conservancy — UNESCO World Heritage. Suddenly — rhinos! White rhinos, black rhinos, everywhere. Lewa has more rhinos than anywhere in East Africa. Your guide smiles: \"Welcome to rhino country.\" Arrive Lewa Safari Camp — luxury tents, pool, Mt Kenya view. Lunch with elephants at waterhole. 16:00 — Afternoon game drive. Rhinos, elephants, lions, Grevy's zebra — the striped beauty that only lives here. Sundowner with Mt Kenya turning pink. Dinner under stars. You fall asleep to hyenas and lions." },
-      { day: "Day 2", title: "Full Day Lewa — Rhinos, Lions & Conservation Heroes", desc: "06:30 — Morning drive. The sun rises golden over Lewa. You track rhinos with rangers — you see a mother rhino and baby, so close you hear them breathe. Your guide tells you: \"Lewa saved rhinos from extinction. You are part of that story now.\" You also see the Special 5 of the North starting here — Grevy's zebra, reticulated giraffe, Somali ostrich, gerenuk, Beisa oryx. Lunch, rest, then 16:00 — afternoon drive again. Leopards in trees, elephants, cheetahs sprinting. 19:00 — Night Game Drive INCLUDED in Lewa. Spotlight on. The bush becomes magic. Bush babies, genets, a leopard walking alone in the dark. Your heart beats fast. Dinner & overnight Lewa Safari Camp." },
-      { day: "Day 3", title: "Lewa to Samburu — Enter The Land Of Warriors", desc: "Early breakfast. One last Lewa drive — one more rhino, one more lion. Then drive Lewa to Samburu, 3 hrs. The land becomes dry, red, wild. Doum palms, Ewaso Nyiro River — the lifeline of the north. You arrive Samburu Intrepids — tents on the river bank. Elephants cross the river in front of you. Baboons play. Crocodiles sunbathe. Lunch, rest, then 16:00 — Afternoon game drive along Ewaso Nyiro River. Here is the magic: Reticulated giraffes — tall, with perfect geometric patterns like they were painted. Grevy's zebra — bigger, with thin stripes. Gerenuk — the antelope that stands on two legs to eat leaves like a human! Somali ostrich — blue neck, beautiful. Beisa oryx — with long horns like spears. You will see animals you cannot see in Maasai Mara, Amboseli, anywhere in the south. ONLY here. Visit Samburu Village (optional) — warriors in red, beaded women, jumping dance, songs. You feel the culture in your chest. Dinner by the river. You hear elephants splashing, hippos grunting. You sleep to the sound of Africa." },
-      { day: "Day 4", title: "Full Day Samburu — Leopards, Lions & The River", desc: "06:30 — Morning drive. The river is waking up. Lions drinking, leopards in doum palms, elephants crossing. Your guide knows the leopards by name — \"That's Kamunyak, she is famous.\" You take photo after photo. You drive to Buffalo Springs — sister park, more animals, more river, more beauty. Lunch, rest, then 16:00 — afternoon drive again. Gerenuks standing, ostriches dancing, elephants bathing. Golden hour light makes everything glow red and gold. Sundowner on the river bank. Dinner & overnight Samburu Intrepids." },
-      { day: "Day 5", title: "Samburu to Meru — Where Elsa Was Born", desc: "Early breakfast. Morning drive — one last gerenuk, one last reticulated giraffe. Then drive Samburu to Meru, 3-4 hrs. You enter Meru National Park — green, lush, rivers everywhere. This is the park that almost disappeared, and came back. This is where Elsa the lioness was born. The real story of Born Free — Joy and George Adamson raised Elsa here, released her here. You are walking in a movie, but it's REAL. Arrive Elsa's Kopje — on top of a rocky hill, named after Elsa. The view is endless — Meru, Mt Kenya, rivers. You feel like you are in a film. 16:00 — Afternoon game drive. Elephants, rhinos, lions — Meru has all Big 5, but without crowds. You are alone in the park. Just you, your guide, and wild Africa. You visit the spot where Elsa is buried. You feel goosebumps. You understand what Born Free really means. Sundowner at Elsa's Kopje. Dinner under stars. Last night in the north." },
-      { day: "Day 6", title: "Meru to Nairobi — One Last Roar", desc: "06:30 — One last morning drive. Sun rises over Meru. A lion roars far away. You take one last photo and whisper \"I will be back.\" Breakfast, then drive Meru to Nairobi, 5-6 hrs. Lunch en route (own cost). Drop at JKIA / Nairobi Hotel by 17:00. You arrived as tourist. You leave as family of the North." }
+      { day: "Day 1", title: "Nairobi to Lewa", desc: "Pickup from JKIA or your Nairobi hotel. Drive to Lewa via Nanyuki (4-5 hrs). Arrive Lewa Safari Camp for lunch. 16:00: Afternoon game drive. Sundowner with Mt Kenya views. Dinner and overnight at Lewa Safari Camp." },
+      { day: "Day 2", title: "Full Day Lewa", desc: "06:30: Morning game drive. Breakfast at camp. Lunch at camp. 16:00: Afternoon game drive. 19:00: Night Game Drive. Dinner and overnight at Lewa Safari Camp." },
+      { day: "Day 3", title: "Lewa to Samburu", desc: "Early breakfast. Morning game drive. Drive to Samburu (3 hrs). Arrive Samburu Intrepids for lunch. 16:00: Afternoon game drive along Ewaso Nyiro River. Sundowner on river bank. Dinner and overnight at Samburu Intrepids." },
+      { day: "Day 4", title: "Full Day Samburu", desc: "06:30: Morning game drive. Breakfast at camp. Visit Buffalo Springs. Lunch at camp. Samburu Village visit (optional). 16:00: Afternoon game drive. Sundowner on river bank. Dinner and overnight at Samburu Intrepids." },
+      { day: "Day 5", title: "Samburu to Nairobi", desc: "06:30: Early morning game drive. Breakfast at camp. Drive back to Nairobi (5-6 hrs). Drop off at JKIA or your Nairobi hotel by 17:00." }
     ],
-    included: ["5 nights full board", "Park fees + Conservancy fees", "Guide", "Water", "Game drives", "Night Drive in Lewa INCLUDED", "Samburu Village visit on request"],
-    excluded: ["eTA $30-35", "Intl flights", "Insurance", "Tips $10-15/day", "Personal items", "Premium drinks", "Lunch Day 6 en route", "Samburu Village $25 pp"],
-    faqs: [{ q: "What is the Special Five?", a: "Grevy's zebra, reticulated giraffe, gerenuk, Somali ostrich, and Beisa oryx." }]
+    included: ["4 nights accommodation as per itinerary", "Full board meals throughout", "Park entrance fees + Conservancy fees", "Professional safari guide/driver", "Transport in 4x4 Land Cruiser", "Game drives as per itinerary", "Night Game Drive in Lewa", "Drinking water"],
+    excluded: ["eTA Visa ($30-35)", "International flights", "Travel insurance", "Tips ($10-15 per day)", "Personal items", "Premium drinks", "Lunch Day 5 en route", "Samburu Village fee ($25 per person, paid cash at village)"],
+    faqs: [
+      { q: "What is the Special Five?", a: "Grevy's zebra, reticulated giraffe, gerenuk, Somali ostrich, and Beisa oryx." },
+      { q: "What are the booking terms?", a: "30% deposit to confirm booking. Price valid for 7 days, subject to availability." },
+      { q: "What is the exact pricing per person?", a: "2 Pax: $4,300 Low Season / $5,000 High Season. 4 Pax: $3,800 Low Season / $4,500 High Season. 6 Pax: $3,500 Low Season / $4,200 High Season." }
+    ]
   },
-    {
+  {
     id: "naivasha-loisaba",
     title: "Lake Naivasha / Elewana Loisaba — Boat Safari, Walking With Animals & Sleeping Under Stars",
     type: "Destination",
@@ -306,7 +313,7 @@ export const DESTINATIONS_DATA: Tour[] = [
     excluded: ["eTA $30-35", "Intl flights", "Insurance", "Tips $10-15/day", "Personal items", "Premium drinks", "Lunch Day 11 en route", "Maasai Village $25 pp", "Samburu Village $25 pp", "Flight Diani → Nairobi $150 pp", "Marine Park fees $15 pp"],
     faqs: [{ q: "Can I skip the flight?", a: "Yes, we can arrange a road transfer, but it adds a full day of driving." }]
   },
-    {
+  {
     id: "aberdare-olpejeta-samburu",
     title: "Aberdare / Ol Pejeta / Samburu — Tree Hotel, Last Rhinos & Warrior Land",
     type: "Destination",
@@ -381,19 +388,23 @@ export const DESTINATIONS_DATA: Tour[] = [
     category: "Luxury",
     location: "Samburuland",
     duration: "4 Days / 3 Nights",
-    price: "$3,200",
+    price: "From $2,500",
     image: kalepo,
     isLuxury: true,
     overview: "Forget big hotels. Forget crowds. Kalepo is 6 tents, owned by the Samburu people themselves. Your guide is a Samburu warrior. Your waiter is a Samburu warrior. Your night guard is a Samburu warrior. You sleep in a tent on the Ewaso Nyiro River, elephants walk past your tent at night, lions roar, and in the morning a warrior wakes you with tea and says \"Karibu.\" You don't visit Samburu. You LIVE Samburu.",
     itinerary: [
-      { day: "Day 1", title: "Nairobi to Kalepo Samburuland — Welcome To Warrior Land", desc: "Driver picks you JKIA / Nairobi, name board, cold water. Drive to Samburuland, 5-6 hrs via Nanyuki / Isiolo. The land becomes dry, red, wild. Doum palms, mountains, Ewaso Nyiro River. You enter Westgate Conservancy — community land, owned by Samburu people. No fences. No crowds. Just wild Africa and proud warriors. Arrive Kalepo Camp — 6 luxury tents on the river bank, under doum palms. Elephants in the river. Baboons in trees. Your Samburu warrior guide welcomes you with a smile and a spear: \"Welcome home.\" Lunch by the river — fresh, local, delicious. 16:00 — Afternoon game drive in Westgate Conservancy. Magic here: Reticulated giraffe — perfect geometric patterns. Grevy's zebra — bigger, thin stripes. Gerenuk — stands on two legs like human! Somali ostrich — blue neck. Beisa oryx — horns like spears. Animals you CANNOT see in Mara, Amboseli, anywhere in south. ONLY here. Sundowner on river bank — orange sky, elephants crossing. Dinner under stars — cooked by Samburu women, stories by warriors around fire. You fall asleep to elephants splashing, lions roaring far away." },
-      { day: "Day 2", title: "Full Day Kalepo — Warriors, Camels, Walking & Night Magic", desc: "06:30 — Morning drive. River waking up. Lions drinking, leopards in doum palms, elephants crossing. Your Samburu guide tracks animals by footprints — he learned this as a boy herding goats. You feel safe and amazed. Then — Walking Safari with Samburu Warrior. You walk in the bush, learn footprints, smell herbs, hear birds, see how warriors survive in the wild. You feel Africa under your feet. This is not a drive. This is being IN Africa. Or — Camel Walk (optional). You ride a camel with a warrior leading you, like Samburu nomads have done for 1000 years. You laugh, you feel like a desert king. Lunch, rest, then 16:00 — Afternoon drive again. Gerenuks standing, ostriches dancing, elephants bathing. Then — Visit Samburu Manyatta (Village). You are welcomed with jumping dance, songs, red colours, beads. Women show you their houses, their jewellery, their life. Warriors show you how they throw spears, how they make fire. You dance with them. You laugh with them. You feel like family. 19:00 — Night Game Drive INCLUDED in Westgate Conservancy. Spotlight on. The conservancy becomes magic. Bush babies, genets, porcupines, a leopard walking alone, a lion hunting. Your heart beats fast. Dinner by fire. Stories from warriors. You sleep in your tent, elephants breathing outside." },
-      { day: "Day 3", title: "Full Day Samburu National Reserve — The Famous River", desc: "06:30 — Morning drive to Samburu National Reserve, 30 mins from Kalepo. This is the famous park — Ewaso Nyiro River, crocodiles, hippos, leopards. Full day game drive in Samburu Reserve + Buffalo Springs. Lions, leopards, elephants, crocodiles, hippos. Your guide knows leopards by name — \"That's Kamunyak, she is famous.\" You take photo after photo. Lunch picnic by river (packed from Kalepo) — you eat with elephants in front of you. 16:00 — Afternoon drive back to Kalepo — golden hour light makes everything glow red and gold. Sundowner on river bank. Dinner & overnight Kalepo Camp. Last night in Samburuland — you don't want to leave." },
-      { day: "Day 4", title: "Kalepo to Nairobi — One Last Roar", desc: "06:30 — One last morning walk / drive. Sun rises over Samburuland. A lion roars far away. A warrior sings a farewell song. You take one last photo and whisper \"I will be back.\" Breakfast, then drive Kalepo to Nairobi, 5-6 hrs. Lunch en route (own cost). Drop at JKIA / Nairobi Hotel by 17:00. You arrived as tourist. You leave as a Samburu warrior in your heart." }
+      { day: "Day 1", title: "Nairobi to Kalepo Samburuland", desc: "Pickup from JKIA or your Nairobi hotel. Drive to Samburuland via Nanyuki / Isiolo (5-6 hrs). Arrive Kalepo Camp for lunch. 16:00: Afternoon game drive in Westgate Conservancy. Sundowner on river bank. Dinner and overnight at Kalepo Camp." },
+      { day: "Day 2", title: "Full Day Kalepo", desc: "06:30: Morning game drive. Breakfast at camp. Walking Safari with Samburu warrior / Camel Walk (optional). Lunch at camp. 16:00: Afternoon game drive. Visit Samburu Manyatta (Village). 19:00: Night Game Drive. Dinner and overnight at Kalepo Camp." },
+      { day: "Day 3", title: "Full Day Samburu National Reserve", desc: "06:30: Morning game drive to Samburu National Reserve. Breakfast at camp. Full day game drive in Samburu Reserve + Buffalo Springs. Picnic lunch by river. 16:00: Afternoon game drive back to Kalepo. Sundowner on river bank. Dinner and overnight at Kalepo Camp." },
+      { day: "Day 4", title: "Kalepo to Nairobi", desc: "06:30: Early morning walk / game drive. Breakfast at camp. Drive back to Nairobi (5-6 hrs). Drop off at JKIA or your Nairobi hotel by 17:00." }
     ],
-    included: ["3 nights full board at Kalepo", "Park fees + Conservancy fees", "Samburu Guide", "Water", "Game drives", "Night Drive Westgate INCLUDED", "Walking Safari INCLUDED", "Samburu Village Visit INCLUDED"],
-    excluded: ["eTA $30-35", "Intl flights", "Insurance", "Tips $10-15/day", "Personal items", "Premium drinks", "Lunch Day 4 en route", "Camel Walk $40 pp"],
-    faqs: [{ q: "Is Kalepo community-owned?", a: "Yes, all proceeds go directly to the Samburu community." }]
+    included: ["3 nights accommodation as per itinerary", "Full board meals throughout", "Park entrance fees + Conservancy fees", "Professional Samburu guide/driver", "Transport in 4x4 Land Cruiser", "Game drives as per itinerary", "Night Game Drive in Westgate Conservancy", "Walking Safari", "Samburu Village Visit", "Drinking water"],
+    excluded: ["eTA Visa ($30-35)", "International flights", "Travel insurance", "Tips ($10-15 per day)", "Personal items", "Premium drinks", "Lunch Day 4 en route", "Camel Walk fee ($40 per person, if wanted)"],
+    faqs: [
+      { q: "Is Kalepo community-owned?", a: "Yes, all proceeds go directly to the Samburu community." },
+      { q: "What are the booking terms?", a: "30% deposit to confirm booking. Price valid for 7 days, subject to availability." },
+      { q: "What is the exact pricing per person?", a: "2 Pax: $3,200 Low Season / $3,800 High Season. 4 Pax: $2,800 Low Season / $3,400 High Season. 6 Pax: $2,500 Low Season / $3,100 High Season." }
+    ]
   },
   {
     id: "meru-samburu-lewa",
@@ -417,7 +428,7 @@ export const DESTINATIONS_DATA: Tour[] = [
     excluded: ["eTA $30-35", "Intl flights", "Insurance", "Tips $10-15/day", "Personal items", "Premium drinks", "Lunch Day 6 en route", "Samburu Village $25 pp"],
     faqs: [{ q: "Can I see Elsa's grave?", a: "Yes, it is located inside Meru National Park." }]
   },
-    {
+  {
     id: "tsavo-east-west",
     title: "Tsavo East / Tsavo West — Red Elephants & Man-Eaters",
     type: "Destination",
@@ -522,7 +533,7 @@ export const DESTINATIONS_DATA: Tour[] = [
     excluded: ["eTA $30-35", "Intl flights", "Insurance", "Tips $10-15/day", "Personal items", "Premium drinks", "Lunch Day 3 en route", "Maasai Village $25 pp"],
     faqs: [{ q: "Is Kilimanjaro always visible?", a: "It is clearest in the early morning." }]
   },
-    {
+  {
     id: "lengishu-private-house",
     title: "Lengishu Borana — Your Own Private House, Your Own Private Conservancy",
     type: "Destination",
@@ -572,28 +583,38 @@ export const DESTINATIONS_DATA: Tour[] = [
     category: "Safari",
     location: "Kenya (Multi-Region)",
     duration: "11 Days / 10 Nights",
-    price: "$7,800",
+    price: "From $6,300",
     image: diani,
     isLuxury: true,
     overview: "First you meet the LAST 2 Northern White Rhinos on earth — you will cry. Then you sleep in a tree hotel, animals come to you at night. Then a pink lake full of flamingos. Then the Mara — lions, river crossings. Then you fly to Diani — white sand, turquoise sea, you swim with dolphins. This is not a trip. This is Kenya — all of Kenya — in 11 days. The trip of a lifetime.",
     itinerary: [
-      { day: "Day 1", title: "Nairobi to Ol Pejeta — Meet The Last 2 Rhinos", desc: "Driver picks you JKIA / Nairobi, name board, cold water. Drive to Ol Pejeta, 4 hrs via Nanyuki, Mt Kenya watching you. Arrive Sweetwaters Serena — on a waterhole, rhinos, elephants come to drink in front of you. 16:00 — Afternoon game drive. Ol Pejeta is rhino kingdom — black rhinos, white rhinos, and the LAST 2 Northern White Rhinos on earth — Najin and Fatu. You meet them. You look into their eyes. You understand what extinction means. You cry. You also meet Baraka the blind black rhino, and the chimpanzees — the only chimps in Kenya. Sundowner by waterhole. Dinner & overnight Sweetwaters." },
-      { day: "Day 2", title: "Full Day Ol Pejeta — Big 5 & Chimpanzees", desc: "06:30 — Morning drive. Sun rises golden. Lions, leopards, elephants, buffaloes, rhinos — Big 5 in one morning. Visit Endangered Species Boma — see the last 2 Northern Whites up close, hear their story from rangers who guard them 24/7. Then visit Sweetwaters Chimpanzee Sanctuary — chimps rescued, playing, laughing. You feel like family. Lunch, rest, then 16:00 afternoon drive again — more rhinos, more elephants. Night Game Drive INCLUDED in Ol Pejeta. Spotlight on. Lions hunting, leopards walking. Dinner & overnight Sweetwaters." },
-      { day: "Day 3", title: "Ol Pejeta to Aberdare — Sleep In A Tree Hotel", desc: "Early breakfast. Morning drive — one last rhino. Then drive Ol Pejeta to Aberdare, 2 hrs. Arrive The Ark — a tree hotel, shaped like Noah's Ark, in the forest, overlooking a floodlit waterhole. You don't go to animals. Animals come to YOU. 16:00 — You sit on the deck, tea in hand. Elephants come, buffaloes come, bushbucks come. At night, the waterhole is FLOODLIT — elephants, leopards, hyenas come in the dark, you watch them from your room. If a leopard comes, they buzz your room — you wake up, you watch. This is magic. Dinner & overnight The Ark." },
-      { day: "Day 4", title: "Aberdare to Lake Nakuru — The Pink Lake", desc: "Early breakfast. Drive Aberdare to Nakuru, 3 hrs via Great Rift Valley. Arrive Lake Nakuru Sopa — on a hill, lake below you, pink from flamingos. 16:00 — Afternoon game drive. LAKE NAKURU IS MAGIC. Flamingos — thousands, pink, covering the lake. Rhinos — white, black, grazing so close. Lions in trees, Rothschild giraffes — tall, white socks, only here. Sundowner with lake turning gold. Dinner & overnight Nakuru Sopa." },
-      { day: "Day 5", title: "Nakuru to Maasai Mara — Welcome To The Mara", desc: "Early breakfast. Morning drive — one last rhino, one last flamingo. Then drive Nakuru to Mara, 5-6 hrs. Arrive Mara Serena — on a hill, Mara below you. 16:00 — Afternoon game drive. BOOM! Lions, elephants, giraffes, zebras, wildebeest. Sundowner with Mara sunset. Dinner under stars." },
-      { day: "Day 6", title: "Full Day Maasai Mara — Lions & River Crossing", desc: "05:45 — Wake up early. This is THE day. Morning drive — Lions waking up, cubs playing, leopards in trees, cheetahs on termite mounds. Then — The Mara River. If migration season (July-Oct), you see it — 1 million wildebeest, crocodiles waiting, wildebeest jumping, splashing, screaming. Your heart beats fast. This is the greatest show on earth and you are front row. Lunch picnic by river. Rest, then 16:00 afternoon drive again. Visit Maasai Village (optional). Balloon (optional $450 pp) — Fly over Mara at sunrise, champagne breakfast. Dinner & overnight Mara Serena." },
-      { day: "Day 7", title: "Full Day Maasai Mara — Big 5 & Sundowner", desc: "06:30 — Morning drive — one more leopard, one more lion. Lunch, rest, then 16:00 afternoon drive — elephants, giraffes, sunset. Dinner & overnight Mara Serena. Last night in Mara — you don't want to leave." },
-      { day: "Day 8", title: "Mara to Diani — From Lions To Beach", desc: "Early breakfast. Fly Mara to Diani (via Nairobi) OR drive Mara to Nairobi then fly to Diani. You land at Ukunda, white sand, turquoise sea, palm trees. Arrive Diani Reef Beach Resort — on the beach, pool, sea in front of you. You kick off your safari boots, you put on flip-flops. You jump in the pool, then in the sea. Lunch on the beach. Afternoon — relax, swim, walk on white sand. Sunset on the beach. Dinner on the beach. You fall asleep to waves." },
-      { day: "Day 9", title: "Full Day Diani — Dolphins, Snorkeling & Wasini", desc: "06:30 — Wasini Island Dhow Safari (INCLUDED). You sail on a wooden dhow, dolphins jumping beside you, you snorkel in coral gardens — fish, turtles, colours. Lunch on Wasini Island — Swahili seafood, coconut rice. You swim, you laugh, you feel like a pirate. Dinner & overnight Diani Reef." },
-      { day: "Day 10", title: "Full Day Diani — Relax & Spa", desc: "Today is YOUR day. Sleep late. Breakfast on the beach. Swim, snorkel, dive (optional), spa (optional), walk on white sand, shop in Diani. No schedule. No lions. Just sea, sun, and you. Sundowner on the beach — last sunset in Kenya. Dinner on the beach. You don't want to leave." },
-      { day: "Day 11", title: "Diani to Nairobi — One Last Wave", desc: "Breakfast on the beach, one last swim. Then fly Diani to Nairobi, 1 hr. Drop at JKIA. You arrived as tourist. You leave as family — with rhinos in your heart, lions in your soul, and the sea in your eyes." }
+      { day: "Day 1", title: "Nairobi to Ol Pejeta", desc: "Pickup from JKIA or your Nairobi hotel. Drive to Ol Pejeta via Nanyuki (4 hrs). Arrive Sweetwaters Serena Camp for lunch. 16:00: Afternoon game drive. Sundowner. Dinner and overnight at Sweetwaters Serena Camp." },
+      { day: "Day 2", title: "Full Day Ol Pejeta", desc: "06:30: Morning game drive. Breakfast at camp. Visit Endangered Species Boma. Visit Sweetwaters Chimpanzee Sanctuary. Lunch at camp. 16:00: Afternoon game drive. Night Game Drive. Dinner and overnight at Sweetwaters Serena Camp." },
+      { day: "Day 3", title: "Ol Pejeta to Aberdare", desc: "Early breakfast. Morning game drive. Drive to Aberdare (2 hrs). Arrive The Ark for lunch. Afternoon game viewing at floodlit waterhole. Dinner and overnight at The Ark." },
+      { day: "Day 4", title: "Aberdare to Lake Nakuru", desc: "Early breakfast. Drive to Lake Nakuru (3 hrs). Arrive Lake Nakuru Sopa Lodge for lunch. 16:00: Afternoon game drive. Sundowner. Dinner and overnight at Lake Nakuru Sopa Lodge." },
+      { day: "Day 5", title: "Nakuru to Maasai Mara", desc: "Early breakfast. Morning game drive. Drive to Maasai Mara (5-6 hrs). Arrive Mara Serena Safari Lodge for lunch. 16:00: Afternoon game drive. Sundowner. Dinner and overnight at Mara Serena Safari Lodge." },
+      { day: "Day 6", title: "Full Day Maasai Mara", desc: "05:45: Early morning game drive. Breakfast at lodge. Visit Mara River. Lunch picnic by the river or at lodge. 16:00: Afternoon game drive. Maasai Village visit (optional). Hot Air Balloon (optional). Dinner and overnight at Mara Serena Safari Lodge." },
+      { day: "Day 7", title: "Full Day Maasai Mara", desc: "06:30: Morning game drive. Breakfast at lodge. Lunch at lodge. 16:00: Afternoon game drive. Dinner and overnight at Mara Serena Safari Lodge." },
+      { day: "Day 8", title: "Mara to Diani", desc: "Early breakfast. Flight Mara to Diani (via Nairobi). Arrive Diani Reef Beach Resort for lunch. Afternoon at leisure on the beach. Sunset on the beach. Dinner and overnight at Diani Reef Beach Resort." },
+      { day: "Day 9", title: "Full Day Diani", desc: "06:30: Wasini Island Dhow Safari. Dolphin watching and snorkeling. Lunch on Wasini Island. Return to resort. Dinner and overnight at Diani Reef Beach Resort." },
+      { day: "Day 10", title: "Full Day Diani", desc: "Breakfast at resort. Full day at leisure — swim, snorkel, spa (optional). Sundowner on the beach. Dinner and overnight at Diani Reef Beach Resort." },
+      { day: "Day 11", title: "Diani to Nairobi", desc: "Breakfast at resort. Morning at leisure. Flight Diani to Nairobi (1 hr). Drop off at JKIA." }
     ],
-    included: ["10 nights (7N safari full board + 3N Diani half board)", "Park fees", "Guide", "Water", "Game drives", "Night Drive Ol Pejeta INCLUDED", "Wasini Dhow INCLUDED"],
-    excluded: ["eTA $30-35", "Intl flights", "Insurance", "Tips $10-15/day", "Personal items", "Premium drinks", "Lunch Day 11 en route", "Maasai Village $25 pp", "Flight Diani → Nairobi $150 pp", "Marine Park fees $15 pp"],
-    faqs: [{ q: "Can I see the last northern white rhinos?", a: "Yes, they are protected 24/7 in a special enclosure." }]
+    included: ["10 nights accommodation as per itinerary", "Full board meals (7 nights safari) + Half board (3 nights Diani)", "Park entrance fees", "Professional safari guide/driver", "Transport in 4x4 Land Cruiser", "Game drives as per itinerary", "Night Game Drive in Ol Pejeta", "Wasini Island Dhow Safari", "Drinking water"],
+    excluded: ["eTA Visa ($30-35)", "International flights", "Travel insurance", "Tips ($10-15 per day)", "Personal items", "Premium drinks", "Flight Mara-Diani (ask us to add)", "Maasai Village fee ($25 per person, paid cash at village)", "Hot Air Balloon fee ($450 per person, if wanted)"],
+    faqs: [
+      { q: "Can I see the last northern white rhinos?", a: "Yes, they are protected 24/7 in a special enclosure at Ol Pejeta." },
+      { q: "What are the booking terms?", a: "30% deposit to confirm booking. Price valid for 7 days, subject to availability." },
+      { q: "What is the exact pricing per person?", a: "2 Pax: $7,800 Low Season / $9,200 High Season. 4 Pax: $6,900 Low Season / $8,300 High Season. 6 Pax: $6,300 Low Season / $7,700 High Season. Flight Mara to Diani: + $350 pp." }
+    ]
   },
 ];
+
+// ─────────────────────────────────────────────────────────────────────
+// 4. ACCOMMODATIONS
+// ─────────────────────────────────────────────────────────────────────
+// ⚠️ PASTE YOUR EXISTING ACCOMMODATIONS_DATA ARRAY HERE
+// (It has not changed, so you can just copy it exactly as it is from your current file)
 
 // ─────────────────────────────────────────────────────────────────────
 // 4. ACCOMMODATIONS — NO PRICING, NO INCLUSIONS/EXCLUSIONS
